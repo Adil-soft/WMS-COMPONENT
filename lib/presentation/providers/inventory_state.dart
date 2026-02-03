@@ -1,5 +1,5 @@
 import "package:flutter_riverpod/flutter_riverpod.dart";
-import "invetory_provider.dart";
+import "inventory_provider.dart";
 import "../../domain/models/product.dart";
 
 

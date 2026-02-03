@@ -1,4 +1,4 @@
-import "domain/models/product.dart";
+import "../models/product.dart";
 
 
 abstract class InventoryRepository{
