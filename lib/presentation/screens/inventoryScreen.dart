@@ -1,7 +1,7 @@
 import "package:flutter/material.dart";
 import "package:flutter_riverpod/flutter_riverpod.dart";
 import "../providers/inventory_state.dart";
-
+import "../widgets/inventory_List_View.dart";
 
 
 class InventoryScreen extends ConsumerWidget{
@@ -21,7 +21,7 @@ class InventoryScreen extends ConsumerWidget{
 			),
 			body:products.isEmpty
 				? const Center(child: Text("Stock vacio..."))
-				: const Text("Productos listos para mostrar..:"),
+				: ProductListView(products: products),
 		);
 		
 	
