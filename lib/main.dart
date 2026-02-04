@@ -31,7 +31,7 @@ class WmsApp extends StatelessWidget{
 		 theme:ThemeData(
 		    colorScheme: ColorScheme.fromSeed(
           	    seedColor: Colors.blueGrey,
-                    brightness: Brightness.dark, // Fíjate: B mayúscula y solo 'dark'
+                    brightness: Brightness.dark,
                 ),
 		  useMaterial3:true,
 		 ),

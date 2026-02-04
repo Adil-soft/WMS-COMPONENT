@@ -5,21 +5,29 @@ import "../providers/inventory_state.dart";
 
 
 class InventoryScreen extends ConsumerWidget{
-	
+  
 	const InventoryScreen({super.key});
-
-	@override
+	
+	@override 
 	Widget build(BuildContext context, WidgetRef ref){
 		
+		final products = ref.watch(inventoryProvider); 	
+		
 		return Scaffold(
-		 appBar:AppBar(
-		  title: const Text("WMS MASTER INVENTORY"),
-		 ),
-		 body:const Center(
-		  child:Text("conectando con el inventario..."),
-		 ),
+			backgroundColor: const Color(0xFF121212),
+			appBar:AppBar(
+			 title: const Text("WMS MASTER STOCK"),
+			 centerTitle: true,
+			),
+			body:products.isEmpty
+				? const Center(child: Text("Stock vacio..."))
+				: const Text("Productos listos para mostrar..:"),
 		);
+		
 	
 	}
 
+
+
 }
+

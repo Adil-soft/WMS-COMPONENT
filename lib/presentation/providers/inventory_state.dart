@@ -28,7 +28,7 @@ class InventoryNotifier extends Notifier<List<Product>> {
   }
 }
 
-// El "Canal de comunicaicon" configurado correctamente
+// El "Canal de comunicaicon" 
 final inventoryProvider = NotifierProvider<InventoryNotifier, List<Product>>(() {
   return InventoryNotifier();
 });

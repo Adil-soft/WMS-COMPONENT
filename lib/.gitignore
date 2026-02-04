@@ -1,0 +1,20 @@
+# Archivos de compilación de Flutter y Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+
+# Logs y archivos temporales
+*.log
+*.temp
+*.tmp
+cp.dart
+# Configuración de editores (VS Code, Android Studio)
+.idea/
+.vscode/
+*.iml
+
+# Archivos específicos de SO
+.DS_Store
+
