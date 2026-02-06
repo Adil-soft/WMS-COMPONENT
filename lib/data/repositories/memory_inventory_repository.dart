@@ -1,10 +1,10 @@
 import "../../domain/models/product.dart";
 import "../../domain/repositories/inventory_repository.dart";
-
+import "../dataSource/mock_inventory_data.dart";
 
 class MemoryInventoryRepository implements InventoryRepository{
  // ==== define private list to store products ====
- final List<Product> _products = [] ;
+ final List<Product> _products = List.from(mockProducts);
 
 
  //=== implement interfaz or contract from domain/repositories..====
