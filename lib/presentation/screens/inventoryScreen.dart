@@ -22,7 +22,9 @@ class InventoryScreen extends ConsumerWidget{
 			),
 			body:products.isEmpty
 				? const Center(child: Text("Stock vacio..."))
-				: ProductListView(products: products),
+				: ProductListView(products: products, 
+				   onEdit: (p) => _showProductDialog(context, ref, product: p), 
+				   onDelete: (p) => _showDeleteDialog(context, ref, p)),
 			floatingActionButton: FloatingActionButton.extended(
 			 onPressed: () => _showProductDialog(context, ref),
 			 backgroundColor: Colors.blueGrey,
@@ -33,11 +35,42 @@ class InventoryScreen extends ConsumerWidget{
 		
 	
 	}
+	void _showDeleteDialog(BuildContext context, WidgetRef ref, Product product) {
+	  showDialog(
+	    context: context,
+	    builder: (context) {
+	      return AlertDialog(
+		title: const Text("CONFIRMAR ELIMINACIÓN"),
+		content: Text("¿Está seguro de que desea eliminar ${product.name}? Esta acción no se puede deshacer."),
+		// LAS ACCIONES VAN AQUÍ (Fuera del content)
+		actions: [
+		  TextButton(
+		    onPressed: () => Navigator.pop(context),
+		    style: TextButton.styleFrom(foregroundColor: Colors.grey),
+		    child: const Text("CANCELAR"),
+		  ),
+		  ElevatedButton(
+		    onPressed: () {
+		      ref.read(inventoryProvider.notifier).deleteProduct(product.id);
+		      Navigator.pop(context);
+		    },
+		    style: ElevatedButton.styleFrom(
+		      backgroundColor: const Color(0xFFB71C1C), // Rojo Farmacéutico
+		      foregroundColor: Colors.white,
+		      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+		    ),
+		    child: const Text("ELIMINAR"),
+		  ),
+		],
+	      );
+	    },
+	  );
+	}
 
-	void _showProductDialog(BuildContext context, WidgetRef ref){
-	 final nameController = TextEditingController();
-	 final idController = TextEditingController() ;
-	 final quantityController = TextEditingController();
+	void _showProductDialog(BuildContext context, WidgetRef ref, {Product? product}){
+	 final nameController = TextEditingController(text: product?.name ?? '');
+	 final idController = TextEditingController(text: product?.id ?? '') ;
+	 final quantityController = TextEditingController( text: product?.quantity.toString() ?? '');
 	 showDialog(
 	  context:context,
 	  builder: (context){
@@ -73,22 +106,29 @@ class InventoryScreen extends ConsumerWidget{
 	      onPressed: (){
 	        // logica de guardar medicamento:
 	        // extraer datos:
-	        final String name = nameController.text;
-	        final String id = idController.text;
+	        final String name = nameController.text.trim();
+	        final String id = idController.text.trim();
 	        final int quantity = int.tryParse(quantityController.text) ?? 0;
 	        if( name.isEmpty || id.isEmpty || quantity <= 0.0) return;
+	       
 	        // crear nuevo objeto:
 	        final newProduct = Product(
 	         name: name,
 	         id: id,
 	         quantity: quantity,
-	         price: 1,
-	         expiration: DateTime.now().add(const Duration(days:365)),
+	         price: product?.price ?? 0.0,
+	         expiration: product?.expiration ?? DateTime.now().add(const Duration(days:365)),
 	        );
 	        // llamar al gerente provider y guardar los datos:
-	        ref.read(inventoryProvider.notifier).addProduct(newProduct);
-	        //cierre del dialogo:
-	        Navigator.pop(context);
+	        if( product== null){
+	         ref.read(inventoryProvider.notifier).addProduct(newProduct);
+	         //cierre del dialogo:
+	         Navigator.pop(context);
+	        }else if( product != null){
+	         ref.read(inventoryProvider.notifier).updateProduct(newProduct);
+	         Navigator.pop(context);
+	        }
+	       
 	      },
 	      style: ElevatedButton.styleFrom(
 	      // VERDE FARMACÉUTICO (Teal o Emerald)
