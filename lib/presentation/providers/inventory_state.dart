@@ -26,6 +26,19 @@ class InventoryNotifier extends Notifier<List<Product>> {
     repo.updateProduct(product);
     state = List.from(repo.getProducts());
   }
+  
+  void searchPrdouct(String query){
+   final repo = ref.read(inventoryRepositoryProvider);
+   if(query.isEmpty){
+     state = List.from(repo.getProducts());
+     return;
+   }else{
+     state = repo.searchProduct(query);
+     
+   }
+   
+   
+  }
 }
 
 // El "Canal de comunicaicon" 

@@ -33,6 +33,22 @@ class MemoryInventoryRepository implements InventoryRepository{
   
  }
  
+ @override
+ List<Product> searchProduct(String query){
+   // convert query to lowercase and delete any empty space:
+   final lowerQuery = query.trim().toLowerCase();
+   
+   return _products.where((product){
+    final matchName = product.name.toLowerCase().contains(lowerQuery);
+    final matchId = product.id.toLowerCase().contains(lowerQuery);
+    
+    return matchName || matchId;
+   }).toList();
+   	
+ 	
+ 	
+ }
+ 
 }
 
 

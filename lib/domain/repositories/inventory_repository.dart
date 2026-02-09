@@ -13,5 +13,8 @@ abstract class InventoryRepository{
  
  //==== Delete product ====
  void deleteProduct(String id);
+ 
+ //==== Search producto ===
+ List<Product> searchProduct(String query);
 
 }
