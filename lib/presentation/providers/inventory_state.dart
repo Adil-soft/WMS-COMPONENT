@@ -27,7 +27,7 @@ class InventoryNotifier extends Notifier<List<Product>> {
     state = List.from(repo.getProducts());
   }
   
-  void searchPrdouct(String query){
+  void searchProduct(String query){
    final repo = ref.read(inventoryRepositoryProvider);
    if(query.isEmpty){
      state = List.from(repo.getProducts());

@@ -3,6 +3,7 @@ import "package:flutter_riverpod/flutter_riverpod.dart";
 import "../providers/inventory_state.dart";
 import "../widgets/inventory_List_View.dart";
 import "../../domain/models/product.dart";
+import "../widgets/inventory_search_bar.dart";
 
 
 class InventoryScreen extends ConsumerWidget{
@@ -20,11 +21,23 @@ class InventoryScreen extends ConsumerWidget{
 			 title: const Text("WMS MASTER STOCK"),
 			 centerTitle: true,
 			),
-			body:products.isEmpty
+			body: Column(
+			 children: [
+			 // === search Bar ====
+			 
+			  InventorySearchBar(),
+			 
+			 // === List View ====
+			 Expanded(
+			  child:products.isEmpty
 				? const Center(child: Text("Stock vacio..."))
 				: ProductListView(products: products, 
 				   onEdit: (p) => _showProductDialog(context, ref, product: p), 
 				   onDelete: (p) => _showDeleteDialog(context, ref, p)),
+			
+			 ),
+			 ],
+			),
 			floatingActionButton: FloatingActionButton.extended(
 			 onPressed: () => _showProductDialog(context, ref),
 			 backgroundColor: Colors.blueGrey,
