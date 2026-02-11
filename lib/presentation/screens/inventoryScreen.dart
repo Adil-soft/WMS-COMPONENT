@@ -23,10 +23,15 @@ class InventoryScreen extends ConsumerWidget{
 			),
 			body: Column(
 			 children: [
-			 // === search Bar ====
-			 
 			  InventorySearchBar(),
-			 
+			 // === search Bar ====
+			 /*Padding(
+			      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+			      child: ConstrainedBox(
+				constraints: const BoxConstraints(maxWidth: 800), // Ancho máximo profesional
+				child: const InventorySearchBar(),
+			      ),
+			    ),*/
 			 // === List View ====
 			 Expanded(
 			  child:products.isEmpty
