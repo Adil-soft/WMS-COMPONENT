@@ -4,14 +4,14 @@ Este repositorio contiene un módulo profesional de gestión de inventario desar
 
 This repository contains a professional inventory management module developed with Flutter, designed for desktop systems (Linux) with a focus on high availability and industrial performance.
 
-## 🛠 Tech Stack & Architecture
+## Tech Stack & Architecture
 
 *   **Framework:** Flutter (Desktop).
 *   **State Management:** Riverpod (Reactive approach).
 *   **Architecture:** Clean Architecture (Separation of concerns: Domain, Data, Presentation).
 *   **Design Pattern:** Repository Pattern.
 
-## 🚀 Features | Características
+##  Features | Características
 
 ### Español
 *   **Gestión CRUD Completa:** Interfaz optimizada para crear, leer, actualizar y eliminar productos.
