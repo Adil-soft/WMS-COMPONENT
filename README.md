@@ -1,16 +1,35 @@
-# wms_master
+# WMS Inventory Component
 
-A new Flutter project.
+Este repositorio contiene un módulo profesional de gestión de inventario desarrollado con Flutter, diseñado para sistemas de escritorio (Linux) con un enfoque en alta disponibilidad y rendimiento industrial.
 
-## Getting Started
+This repository contains a professional inventory management module developed with Flutter, designed for desktop systems (Linux) with a focus on high availability and industrial performance.
 
-This project is a starting point for a Flutter application.
+## 🛠 Tech Stack & Architecture
 
-A few resources to get you started if this is your first Flutter project:
+*   **Framework:** Flutter (Desktop).
+*   **State Management:** Riverpod (Reactive approach).
+*   **Architecture:** Clean Architecture (Separation of concerns: Domain, Data, Presentation).
+*   **Design Pattern:** Repository Pattern.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## 🚀 Features | Características
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### Español
+*   **Gestión CRUD Completa:** Interfaz optimizada para crear, leer, actualizar y eliminar productos.
+*   **Buscador Optimizado:** Implementación de *Debouncing* para reducir la carga de CPU durante búsquedas en tiempo real.
+*   **UI de Alta Densidad:** Diseño de tablas profesional para visualización de grandes volúmenes de datos.
+*   **Gestión de Memoria:** Implementación estricta de protocolos de limpieza (`dispose`) para prevenir fugas de memoria en entornos 24/7.
+*   **Interfaz Reactiva:** Sincronización inmediata entre la lógica de negocio y la interfaz de usuario.
+
+### English
+*   **Full CRUD Management:** Optimized interface for creating, reading, updating, and deleting products.
+*   **Optimized Search:** *Debouncing* implementation to reduce CPU load during real-time searches.
+*   **High-Density UI:** Professional table design for visualizing large data volumes.
+*   **Memory Management:** Strict implementation of cleanup protocols (`dispose`) to prevent memory leaks in 24/7 environments.
+*   **Reactive Interface:** Immediate synchronization between business logic and the user interface.
+
+## 📂 Project Structure
+
+*   `lib/domain`: Entities and Repository interfaces (The Core).
+*   `lib/data`: Data sources and Repository implementations.
+*   `lib/presentation`: UI Widgets, Screens, and Riverpod Providers.
+
